@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)https://anime-rebuild-1.preview.emergentagent.com/animex/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIMEX — Curated by Naga Siva Sankar · IISc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="css2.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor" style="left: 667px; top: 581px; width: 18px; height: 18px;"></div>
+<div id="cursorRing" style="left: 841.99px; top: 446.15px; width: 48px; height: 48px;"></div>
+
+<!-- PROGRESS -->
+<div id="progressBar" style="width: 0%;"></div>
+
+<!-- BG CANVAS -->
+<canvas id="bg" width="1536" height="702"></canvas>
+
+<!-- TOAST -->
+<div id="toast" class="">★ Rated 5/5 for ATTACK ON TITAN</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo">ANIM<em>EX</em></div>
+  <div class="nav-mid">
+    <a href="#top10" style="">Top 10</a>
+    <a href="#rated" style="">Most Rated</a>
+    <a href="#underrated" style="">Hidden Gems</a>
+    <a href="#mature" style="">Dark</a>
+    <a href="#characters" style="">Characters</a>
+    <a href="#community" style="">Community</a>
+  </div>
+  <div class="nav-end">
+    <button id="searchBtn" data-testid="search-btn">⌕</button>
+    <button id="favBtn" data-testid="fav-btn">♥ <span id="favCount">0</span></button>
+    <button id="themeBtn" data-testid="theme-btn">◐</button>
+  </div>
+</nav>
+
+<!-- SEARCH -->
+<div id="searchWrap">
+  <div id="searchBox">
+    <span>⌕</span>
+    <input id="searchInput" placeholder="Search anime…">
+    <button id="searchX">✕</button>
+  </div>
+  <div id="searchOut"></div>
+</div>
+
+<!-- FAV PANEL -->
+<div id="favPanel">
+  <div class="panel-head">
+    <h3>♥ FAVOURITES</h3>
+    <button id="favClose">✕</button>
+  </div>
+  <div id="favList"></div>
+</div>
+<div id="backdrop"></div>
+
+<!-- MODAL -->
+<div id="modal">
+  <div id="modalCard">
+    <button id="modalX">✕</button>
+    <div id="modalIn"></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-text">
+    <span class="hero-tag">⛩ ANIME CURATOR · IISc BANGALORE</span>
+    <h1>Every frame<br>a <mark>feeling.</mark></h1>
+    <p>Hand-picked by someone who forgot to live their life by watching his characters life. This is not an algorithm. This is a human obsession.</p>
+    <div class="hero-btns">
+      <a class="btn-red" href="#top10">Start Watching!</a>
+      <a class="btn-outline" href="#curator">Who made this?</a>
+    </div>
+  </div>
+  <div class="hero-cards-float" id="heroFloat"><div class="float-card" style="top: 15%; right: 22%; transform: rotate(-6deg) scale(0.95);"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/73245.jpg" alt="ONE PIECE" onerror="this.parentElement.style.display=&#39;none&#39;"></div><div class="float-card" style="top: 28%; right: 5%; transform: rotate(4deg) scale(1.05);"><img src="./anime imges/attack on titan.webp" alt="ATTACK ON TITAN" onerror="this.parentElement.style.display=&#39;none&#39;"></div><div class="float-card" style="top: 48%; right: 28%; transform: rotate(-3deg) scale(0.9);"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/17405.jpg" alt="NARUTO" onerror="this.parentElement.style.display=&#39;none&#39;"></div><div class="float-card" style="top: 55%; right: 8%; transform: rotate(7deg) scale(1);"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/99013.jpg" alt="HUNTER X HUNTER" onerror="this.parentElement.style.display=&#39;none&#39;"></div><div class="float-card" style="top: 10%; right: 40%; transform: rotate(2deg) scale(0.88);"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/79410.jpg" alt="RE:ZERO" onerror="this.parentElement.style.display=&#39;none&#39;"></div></div>
+  <div class="hero-scroll"><div class="scroll-rod"></div><span>scroll</span></div>
+</section>
+
+
+
+<!-- TOP 10 -->
+<section id="top10">
+  <div class="sec-head">
+    <span class="section-tag">— PERSONALLY CURATED —</span>
+    <h2>My Top <em>10</em> Picks</h2>
+    <p>Not by algorithm. By 7 years of watching, rewatching, and recommending.</p>
+  </div>
+  <div class="filter-row">
+    <div id="genreFilters"><button class="chip on">All</button><button class="chip">Shonen</button><button class="chip">Adventure</button><button class="chip">Fantasy</button><button class="chip">Action</button><button class="chip">Dark Fantasy</button><button class="chip">Thriller</button><button class="chip">Ninja</button><button class="chip">Isekai</button><button class="chip">Psychological</button><button class="chip">Drama</button><button class="chip">Supernatural</button><button class="chip">Magic</button><button class="chip">Historical</button></div>
+    <select id="sortSel">
+      <option value="rank">By Rank</option>
+      <option value="rating">By Rating</option>
+      <option value="alpha">A–Z</option>
+      <option value="year">By Year</option>
+      <option value="votes">By Votes</option>
+    </select>
+  </div>
+  <div id="top10Grid">
+      <div class="card">
+        <div class="card-img">
+          <img src="./anime imges/onepiece-luffy.00_, Unframed Version" alt="ONE PIECE" loading="lazy" onerror="this.style.display=&#39;none&#39;;this.parentElement.style.background=&#39;linear-gradient(135deg,#f97316,#222)&#39;">
+          <div class="card-grad"></div>
+          <div class="card-top">
+            <span class="card-rank-badge">#1</span>
+            <span class="card-badge-tag">#1 Legend</span>
+          </div>
+          <button class="card-fav " data-id="1" onclick="event.stopPropagation();toggleFav(1)">♥</button>
+          <div class="accentbar" style="background:#f97316"></div>
+        </div>
+        <div class="card-body">
+          <div class="jp-title">ワンピース</div>
+          <div class="card-title">ONE PIECE</div>
+          <div class="card-genres"><span class="g-tag">Shonen</span><span class="g-tag">Adventure</span><span class="g-tag">Fantasy</span></div>
+          <div class="card-row">
+            <span class="card-rating">★ 9.8 / 10</span>
+            <span class="card-studio">Toei Animation</span>
+          </div>
+          <div class="community-bar">
+            <div class="cb-label">Community · 4.7/5</div>
+            <div class="cb-track"><div class="cb-fill" style="width:94%"></div></div>
+            <div class="cb-votes">128K votes</div>
+          </div>
+          <div class="star-row">
+            <span class="s " onclick="rateCard(1,1,this)">★</span><span class="s " onclick="rateCard(1,2,this)">★</span><span class="s " onclick="rateCard(1,3,this)">★</span><span class="s " onclick="rateCard(1,4,this)">★</span><span class="s " onclick="rateCard(1,5,this)">★</span>
+          </div>
+          <div class="card-status ongoing">Ongoing</div>
+          <div class="card-links">
+            <a class="c-link " href="https://aniwatch.com.es/watch/one-piece/ep-1116" target="_blank">▶ AniWatch</a>
+          </div>
+          <button class="card-more" onclick="openModal(TOP10.find(x =&gt; x.id === 1))">More Details ↗</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/47347.jpg" alt="ATTACK ON TITAN" loading="lazy" onerror="this.style.display=&#39;none&#39;;this.parentElement.style.background=&#39;linear-gradient(135deg,#94a3b8,#222)&#39;">
+          <div class="card-grad"></div>
+          <div class="card-top">
+            <span class="card-rank-badge">#2</span>
+            <span class="card-badge-tag">#1 Rated</span>
+          </div>
+          <button class="card-fav " data-id="2" onclick="event.stopPropagation();toggleFav(2)">♥</button>
+          <div class="accentbar" style="background:#94a3b8"></div>
+        </div>
+        <div class="card-body">
+          <div class="jp-title">進撃の巨人</div>
+          <div class="card-title">ATTACK ON TITAN</div>
+          <div class="card-genres"><span class="g-tag">Action</span><span class="g-tag">Dark Fantasy</span><span class="g-tag">Thriller</span></div>
+          <div class="card-row">
+            <span class="card-rating">★ 9.9 / 10</span>
+            <span class="card-studio">WIT Studio / MAPPA</span>
+          </div>
+          <div class="community-bar">
+            <div class="cb-label">Community · 4.95/5</div>
+            <div class="cb-track"><div class="cb-fill" style="width:99%"></div></div>
+            <div class="cb-votes">415K votes</div>
+          </div>
+          <div class="star-row">
+            <span class="s on" onclick="rateCard(2,1,this)">★</span><span class="s on" onclick="rateCard(2,2,this)">★</span><span class="s on" onclick="rateCard(2,3,this)">★</span><span class="s on" onclick="rateCard(2,4,this)">★</span><span class="s on" onclick="rateCard(2,5,this)">★</span>
+          </div>
+          <div class="card-status completed">Completed</div>
+          <div class="card-links">
+            <a class="c-link " href="https://aniwatch.com.es/watch/shingeki-no-kyojin-season-2" target="_blank">▶ AniWatch</a>
+          </div>
+          <button class="card-more" onclick="openModal(TOP10.find(x =&gt; x.id === 2))">More Details ↗</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/17405.jpg" alt="NARUTO" loading="lazy" onerror="this.style.display=&#39;none&#39;;this.parentElement.style.background=&#39;linear-gradient(135deg,#f59e0b,#222)&#39;">
+          <div class="card-grad"></div>
+          <div class="card-top">
+            <span class="card-rank-badge">#3</span>
+            <span class="card-badge-tag">Childhood</span>
+          </div>
+          <button class="card-fav " data-id="3" onclick="event.stopPropagation();toggleFav(3)">♥</button>
+          <div class="accentbar" style="background:#f59e0b"></div>
+        </div>
+        <div class="card-body">
+          <div class="jp-title">ナルト</div>
+          <div class="card-title">NARUTO</div>
+          <div class="card-genres"><span class="g-tag">Shonen</span><span class="g-tag">Action</span><span class="g-tag">Ninja</span></div>
+          <div class="card-row">
+            <span class="card-rating">★ 9.5 / 10</span>
+            <span class="card-studio">Pierrot</span>
+          </div>
+          <div class="community-bar">
+            <div class="cb-label">Community · 4.6/5</div>
+            <div class="cb-track"><div class="cb-fill" style="width:92%"></div></div>
+            <div class="cb-votes">210K votes</div>
+          </div>
+          <div class="star-row">
+            <span class="s " onclick="rateCard(3,1,this)">★</span><span class="s " onclick="rateCard(3,2,this)">★</span><span class="s " onclick="rateCard(3,3,this)">★</span><span class="s " onclick="rateCard(3,4,this)">★</span><span class="s " onclick="rateCard(3,5,this)">★</span>
+          </div>
+          <div class="card-status completed">Completed</div>
+          <div class="card-links">
+            <a class="c-link " href="https://aniwatch.com.es/filter?keyword=naruto" target="_blank">▶ AniWatch</a><a class="c-link nf" href="https://www.netflix.com/search?q=naruto&amp;jbv=80000603" target="_blank">N Netflix</a>
+          </div>
+          <button class="card-more" onclick="openModal(TOP10.find(x =&gt; x.id === 3))">More Details ↗</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/99013.jpg" alt="HUNTER X HUNTER" loading="lazy" onerror="this.style.display=&#39;none&#39;;this.parentElement.style.background=&#39;linear-gradient(135deg,#22c55e,#222)&#39;">
+          <div class="card-grad"></div>
+          <div class="card-top">
+            <span class="card-rank-badge">#4</span>
+            <span class="card-badge-tag">Best Power System</span>
+          </div>
+          <button class="card-fav " data-id="4" onclick="event.stopPropagation();toggleFav(4)">♥</button>
+          <div class="accentbar" style="background:#22c55e"></div>
+        </div>
+        <div class="card-body">
+          <div class="jp-title">ハンター×ハンター</div>
+          <div class="card-title">HUNTER X HUNTER</div>
+          <div class="card-genres"><span class="g-tag">Shonen</span><span class="g-tag">Adventure</span><span class="g-tag">Fantasy</span></div>
+          <div class="card-row">
+            <span class="card-rating">★ 9.7 / 10</span>
+            <span class="card-studio">Madhouse</span>
+          </div>
+          <div class="community-bar">
+            <div class="cb-label">Community · 4.85/5</div>
+            <div class="cb-track"><div class="cb-fill" style="width:97%"></div></div>
+            <div class="cb-votes">320K votes</div>
+          </div>
+          <div class="star-row">
+            <span class="s " onclick="rateCard(4,1,this)">★</span><span class="s " onclick="rateCard(4,2,this)">★</span><span class="s " onclick="rateCard(4,3,this)">★</span><span class="s " onclick="rateCard(4,4,this)">★</span><span class="s " onclick="rateCard(4,5,this)">★</span>
+          </div>
+          <div class="card-status completed">Completed</div>
+          <div class="card-links">
+            <a class="c-link " href="https://aniwatch.com.es/watch/hunter-x-hunter-2011/ep-1" target="_blank">▶ AniWatch</a>
+          </div>
+          <button class="card-more" onclick="openModal(TOP10.find(x =&gt; x.id === 4))">More Details ↗</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/79410.jpg" alt="RE:ZERO" loading="lazy" onerror="this.style.display=&#39;none&#39;;this.parentElement.style.background=&#39;linear-gradient(135deg,#a855f7,#222)&#39;">
+          <div class="card-grad"></div>
+          <div class="card-top">
+            <span class="card-rank-badge">#5</span>
+            <span class="card-badge-tag">Trauma Loop</span>
+          </div>
+          <button class="card-fav " data-id="5" onclick="event.stopPropagation();toggleFav(5)">♥</button>
+          <div class="accentbar" style="background:#a855f7"></div>
+        </div>
+        <div class="card-body">
+          <div class="jp-title">Re:ゼロから始める異世界生活</div>
+          <div class="card-title">RE:ZERO</div>
+          <div class="card-genres"><span class="g-tag">Isekai</span><span class="g-tag">Psychological</span><span class="g-tag">Drama</span></div>
+          <div class="card-row">
+            <span class="card-rating">★ 9.4 / 10</span>
+            <span class="card-studio">White Fox</span>
+          </div>
+          <div class="community-bar">
+            <div class="cb-label">Community · 4.7/5</div>
+            <div class="cb-track"><div class="cb-fill" style="width:94%"></div></div>
+            <div class="cb-votes">195K votes</div>
+          </div>
+          <div class="star-row">
+            <span class="s " onclick="rateCard(5,1,this)">★</span><span class="s " onclick="rateCard(5,2,this)">★</span><span class="s " onclick="rateCard(5,3,this)">★</span><span class="s " onclick="rateCard(5,4,this)">★</span><span class="s " onclick="rateCard(5,5,this)">★</span>
+          </div>
+          <div class="card-status ongoing">Ongoing</div>
+          <div class="card-links">
+            <a class="c-link " href="https://aniwatch.com.es/watch/re-zero-kara-hajimeru-isekai-seikatsu/ep-1" target="_blank">▶ AniWatch</a>
+          </div>
+          <button class="card-more" onclick="openModal(TOP10.find(x =&gt; x.id === 5))">More Details ↗</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/99889.jpg" alt="DEMON SLAYER" loading="lazy" onerror="this.style.display=&#39;none&#39;;this.parentElement.style.background=&#39;linear-gradient(135deg,#ef4444,#222)&#39;">
+          <div class="card-grad"></div>
+          <div class="card-top">
+            <span class="card-rank-badge">#6</span>
+            <span class="card-badge-tag">Masterpiece</span>
+          </div>
+          <button class="card-fav " data-id="6" onclick="event.stopPropagation();toggleFav(6)">♥</button>
+          <div class="accentbar" style="background:#ef4444"></div>
+        </div>
+        <div class="card-body">
+          <div class="jp-title">鬼滅の刃</div>
+          <div class="card-title">DEMON SLAYER</div>
+          <div class="card-genres"><span class="g-tag">Shonen</span><span class="g-tag">Action</span><span class="g-tag">Supernatural</span></div>
+          <div class="card-row">
+            <span class="card-rating">★ 9.6 / 10</span>
+            <span class="card-studio">ufotable</span>
+          </div>
+          <div class="community-bar">
+            <div class="cb-label">Community · 4.8/5</div>
+            <div class="cb-track"><div class="cb-fill" style="width:96%"></div></div>
+            <div class="cb-votes">175K votes</div>
+          </div>
+          <div class="star-row">
+            <span class="s " onclick="rateCard(6,1,this)">★</span><span class="s " onclick="rateCard(6,2,this)">★</span><span class="s " onclick="rateCard(6,3,this)">★</span><span class="s " onclick="rateCard(6,4,this)">★</span><span class="s " onclick="rateCard(6,5,this)">★</span>
+          </div>
+          <div class="card-status ongoing">Ongoing</div>
+          <div class="card-links">
+            <a class="c-link " href="https://aniwatch.com.es/watch/kimetsu-no-yaiba/ep-26" target="_blank">▶ AniWatch</a><a class="c-link nf" href="https://www.netflix.com/search?q=demon+slayer&amp;jbv=81091393" target="_blank">N Netflix</a>
+          </div>
+          <button class="card-more" onclick="openModal(TOP10.find(x =&gt; x.id === 6))">More Details ↗</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/88336.jpg" alt="BLACK CLOVER" loading="lazy" onerror="this.style.display=&#39;none&#39;;this.parentElement.style.background=&#39;linear-gradient(135deg,#000000,#222)&#39;">
+          <div class="card-grad"></div>
+          <div class="card-top">
+            <span class="card-rank-badge">#7</span>
+            <span class="card-badge-tag">Pure Shonen</span>
+          </div>
+          <button class="card-fav " data-id="7" onclick="event.stopPropagation();toggleFav(7)">♥</button>
+          <div class="accentbar" style="background:#000000"></div>
+        </div>
+        <div class="card-body">
+          <div class="jp-title">ブラッククローバー</div>
+          <div class="card-title">BLACK CLOVER</div>
+          <div class="card-genres"><span class="g-tag">Shonen</span><span class="g-tag">Action</span><span class="g-tag">Magic</span></div>
+          <div class="card-row">
+            <span class="card-rating">★ 9 / 10</span>
+            <span class="card-studio">Pierrot</span>
+          </div>
+          <div class="community-bar">
+            <div class="cb-label">Community · 4.4/5</div>
+            <div class="cb-track"><div class="cb-fill" style="width:88.00000000000001%"></div></div>
+            <div class="cb-votes">140K votes</div>
+          </div>
+          <div class="star-row">
+            <span class="s " onclick="rateCard(7,1,this)">★</span><span class="s " onclick="rateCard(7,2,this)">★</span><span class="s " onclick="rateCard(7,3,this)">★</span><span class="s " onclick="rateCard(7,4,this)">★</span><span class="s " onclick="rateCard(7,5,this)">★</span>
+          </div>
+          <div class="card-status completed">Completed</div>
+          <div class="card-links">
+            <a class="c-link " href="https://aniwatch.com.es/watch/black-clover/ep-1" target="_blank">▶ AniWatch</a>
+          </div>
+          <button class="card-more" onclick="openModal(TOP10.find(x =&gt; x.id === 7))">More Details ↗</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/18793.jpg" alt="MONSTER" loading="lazy" onerror="this.style.display=&#39;none&#39;;this.parentElement.style.background=&#39;linear-gradient(135deg,#475569,#222)&#39;">
+          <div class="card-grad"></div>
+          <div class="card-top">
+            <span class="card-rank-badge">#8</span>
+            <span class="card-badge-tag">Greatest Villain</span>
+          </div>
+          <button class="card-fav " data-id="8" onclick="event.stopPropagation();toggleFav(8)">♥</button>
+          <div class="accentbar" style="background:#475569"></div>
+        </div>
+        <div class="card-body">
+          <div class="jp-title">モンスター</div>
+          <div class="card-title">MONSTER</div>
+          <div class="card-genres"><span class="g-tag">Thriller</span><span class="g-tag">Psychological</span><span class="g-tag">Drama</span></div>
+          <div class="card-row">
+            <span class="card-rating">★ 9.5 / 10</span>
+            <span class="card-studio">Madhouse</span>
+          </div>
+          <div class="community-bar">
+            <div class="cb-label">Community · 4.9/5</div>
+            <div class="cb-track"><div class="cb-fill" style="width:98.00000000000001%"></div></div>
+            <div class="cb-votes">158K votes</div>
+          </div>
+          <div class="star-row">
+            <span class="s " onclick="rateCard(8,1,this)">★</span><span class="s " onclick="rateCard(8,2,this)">★</span><span class="s " onclick="rateCard(8,3,this)">★</span><span class="s " onclick="rateCard(8,4,this)">★</span><span class="s " onclick="rateCard(8,5,this)">★</span>
+          </div>
+          <div class="card-status completed">Completed</div>
+          <div class="card-links">
+            <a class="c-link " href="https://aniwatch.com.es/watch/monster/ep-1" target="_blank">▶ AniWatch</a>
+          </div>
+          <button class="card-more" onclick="openModal(TOP10.find(x =&gt; x.id === 8))">More Details ↗</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/103005.jpg" alt="VINLAND SAGA" loading="lazy" onerror="this.style.display=&#39;none&#39;;this.parentElement.style.background=&#39;linear-gradient(135deg,#64748b,#222)&#39;">
+          <div class="card-grad"></div>
+          <div class="card-top">
+            <span class="card-rank-badge">#9</span>
+            <span class="card-badge-tag">Profound</span>
+          </div>
+          <button class="card-fav " data-id="9" onclick="event.stopPropagation();toggleFav(9)">♥</button>
+          <div class="accentbar" style="background:#64748b"></div>
+        </div>
+        <div class="card-body">
+          <div class="jp-title">ヴィンランド・サガ</div>
+          <div class="card-title">VINLAND SAGA</div>
+          <div class="card-genres"><span class="g-tag">Action</span><span class="g-tag">Historical</span><span class="g-tag">Drama</span></div>
+          <div class="card-row">
+            <span class="card-rating">★ 9.6 / 10</span>
+            <span class="card-studio">WIT Studio / MAPPA</span>
+          </div>
+          <div class="community-bar">
+            <div class="cb-label">Community · 4.8/5</div>
+            <div class="cb-track"><div class="cb-fill" style="width:96%"></div></div>
+            <div class="cb-votes">71K votes</div>
+          </div>
+          <div class="star-row">
+            <span class="s " onclick="rateCard(9,1,this)">★</span><span class="s " onclick="rateCard(9,2,this)">★</span><span class="s " onclick="rateCard(9,3,this)">★</span><span class="s " onclick="rateCard(9,4,this)">★</span><span class="s " onclick="rateCard(9,5,this)">★</span>
+          </div>
+          <div class="card-status completed">Completed</div>
+          <div class="card-links">
+            <a class="c-link " href="https://aniwatch.com.es/watch/vinland-saga/ep-1" target="_blank">▶ AniWatch</a><a class="c-link nf" href="https://www.netflix.com/search?q=vinland&amp;jbv=81249833" target="_blank">N Netflix</a>
+          </div>
+          <button class="card-more" onclick="openModal(TOP10.find(x =&gt; x.id === 9))">More Details ↗</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/126216.jpg" alt="CHAINSAW MAN" loading="lazy" onerror="this.style.display=&#39;none&#39;;this.parentElement.style.background=&#39;linear-gradient(135deg,#dc2626,#222)&#39;">
+          <div class="card-grad"></div>
+          <div class="card-top">
+            <span class="card-rank-badge">#10</span>
+            <span class="card-badge-tag">Modern Classic</span>
+          </div>
+          <button class="card-fav " data-id="10" onclick="event.stopPropagation();toggleFav(10)">♥</button>
+          <div class="accentbar" style="background:#dc2626"></div>
+        </div>
+        <div class="card-body">
+          <div class="jp-title">チェンソーマン</div>
+          <div class="card-title">CHAINSAW MAN</div>
+          <div class="card-genres"><span class="g-tag">Action</span><span class="g-tag">Dark Fantasy</span><span class="g-tag">Supernatural</span></div>
+          <div class="card-row">
+            <span class="card-rating">★ 9.2 / 10</span>
+            <span class="card-studio">MAPPA</span>
+          </div>
+          <div class="community-bar">
+            <div class="cb-label">Community · 4.6/5</div>
+            <div class="cb-track"><div class="cb-fill" style="width:92%"></div></div>
+            <div class="cb-votes">165K votes</div>
+          </div>
+          <div class="star-row">
+            <span class="s " onclick="rateCard(10,1,this)">★</span><span class="s " onclick="rateCard(10,2,this)">★</span><span class="s " onclick="rateCard(10,3,this)">★</span><span class="s " onclick="rateCard(10,4,this)">★</span><span class="s " onclick="rateCard(10,5,this)">★</span>
+          </div>
+          <div class="card-status ongoing">Ongoing</div>
+          <div class="card-links">
+            <a class="c-link " href="https://aniwatch.com.es/watch/chainsaw-man/ep-1" target="_blank">▶ AniWatch</a>
+          </div>
+          <button class="card-more" onclick="openModal(TOP10.find(x =&gt; x.id === 10))">More Details ↗</button>
+        </div>
+      </div></div>
+</section>
+
+<!-- MOST RATED -->
+<section id="rated">
+  <div class="sec-head">
+    <span class="section-tag">— COMMUNITY CONSENSUS —</span>
+    <h2>Most <em>Rated</em> of All Time</h2>
+    <p>These aren't my opinions — these are millions of people agreeing. Hard to argue with democracy.</p>
+  </div>
+  <div id="ratedGrid">
+  <div class="rated-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <img class="rated-thumb" src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/96541.jpg" alt="Fullmetal Alchemist: Brotherhood" loading="lazy" onerror="this.style.display=&#39;none&#39;">
+    <div class="rated-info">
+      <div class="rated-title">Fullmetal Alchemist: Brotherhood</div>
+      <div class="rated-sub">Bones · 2009</div>
+      <div class="rated-bar"><div class="rated-bar-fill" style="width:91.5%"></div></div>
+      <div class="rated-num">★ 9.15 · 2.1M votes</div>
+    </div>
+    <span class="rated-tag">#1 on MAL</span>
+  </div>
+  <div class="rated-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <img class="rated-thumb" src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/73199.jpg" alt="Steins;Gate" loading="lazy" onerror="this.style.display=&#39;none&#39;">
+    <div class="rated-info">
+      <div class="rated-title">Steins;Gate</div>
+      <div class="rated-sub">White Fox · 2011</div>
+      <div class="rated-bar"><div class="rated-bar-fill" style="width:90.8%"></div></div>
+      <div class="rated-num">★ 9.08 · 1.3M votes</div>
+    </div>
+    <span class="rated-tag">Time Travel King</span>
+  </div>
+  <div class="rated-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <img class="rated-thumb" src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/99013.jpg" alt="Hunter x Hunter (2011)" loading="lazy" onerror="this.style.display=&#39;none&#39;">
+    <div class="rated-info">
+      <div class="rated-title">Hunter x Hunter (2011)</div>
+      <div class="rated-sub">Madhouse · 2011</div>
+      <div class="rated-bar"><div class="rated-bar-fill" style="width:90.5%"></div></div>
+      <div class="rated-num">★ 9.05 · 1.8M votes</div>
+    </div>
+    <span class="rated-tag">Best Power System</span>
+  </div>
+  <div class="rated-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <img class="rated-thumb" src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/72078.jpg" alt="Gintama°" loading="lazy" onerror="this.style.display=&#39;none&#39;">
+    <div class="rated-info">
+      <div class="rated-title">Gintama°</div>
+      <div class="rated-sub">Bandai Namco · 2015</div>
+      <div class="rated-bar"><div class="rated-bar-fill" style="width:90.99999999999999%"></div></div>
+      <div class="rated-num">★ 9.1 · 890K votes</div>
+    </div>
+    <span class="rated-tag">Comedy GOAT</span>
+  </div>
+  <div class="rated-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <img class="rated-thumb" src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/110774.jpg" alt="Clannad: After Story" loading="lazy" onerror="this.style.display=&#39;none&#39;">
+    <div class="rated-info">
+      <div class="rated-title">Clannad: After Story</div>
+      <div class="rated-sub">Kyoto Animation · 2008</div>
+      <div class="rated-bar"><div class="rated-bar-fill" style="width:90.39999999999999%"></div></div>
+      <div class="rated-num">★ 9.04 · 780K votes</div>
+    </div>
+    <span class="rated-tag">Cry Guarantee</span>
+  </div>
+  <div class="rated-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <img class="rated-thumb" src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/120377.jpg" alt="Mob Psycho 100 II" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;">
+    <div class="rated-info">
+      <div class="rated-title">Mob Psycho 100 II</div>
+      <div class="rated-sub">Bones · 2019</div>
+      <div class="rated-bar"><div class="rated-bar-fill" style="width:91.8%"></div></div>
+      <div class="rated-num">★ 9.18 · 620K votes</div>
+    </div>
+    <span class="rated-tag">Hidden GOAT</span>
+  </div></div>
+</section>
+
+<!-- HIDDEN GEMS -->
+<section id="underrated">
+  <div class="sec-head">
+    <span class="section-tag">— OVERLOOKED GENIUS —</span>
+    <h2>Hidden Gems &amp; <em>Deep Concepts</em></h2>
+    <p>These anime will ruin you. In the best possible way. You'll think about them for weeks.</p>
+  </div>
+  <div id="underratedGrid">
+  <div class="gem-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="gem-img"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/bx30-Lst7bvPnHe21.png" alt="Neon Genesis Evangelion" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="gem-body">
+      <div class="gem-title">Neon Genesis Evangelion</div>
+      <div class="gem-jp">新世紀エヴァンゲリオン</div>
+      <span class="gem-tag">Existential Breakdown</span>
+      <div class="gem-rating">★ 8.6 · Gainax · 1995</div>
+      <div class="gem-why-block">
+        <h4>Why it's a gem</h4>
+        <p>A complete deconstruction of the mecha genre wrapped in raw psychological honesty. Hideaki Anno turned his own depression into one of anime's most influential works.</p>
+      </div>
+    </div>
+  </div>
+  <div class="gem-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="gem-img"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/bx97-iDgbXNPgVsLY.jpg" alt="Texhnolyze" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="gem-body">
+      <div class="gem-title">Texhnolyze</div>
+      <div class="gem-jp">テクノライズ</div>
+      <span class="gem-tag">Nihilism: The Anime</span>
+      <div class="gem-rating">★ 8.1 · Madhouse · 2003</div>
+      <div class="gem-why-block">
+        <h4>Why it's a gem</h4>
+        <p>Probably the most uncompromisingly bleak anime ever made — almost no dialogue, crushing atmosphere. A masterpiece for those who can endure it.</p>
+      </div>
+    </div>
+  </div>
+  <div class="gem-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="gem-img"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/457.jpg" alt="Mushishi" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="gem-body">
+      <div class="gem-title">Mushishi</div>
+      <div class="gem-jp">蟲師</div>
+      <span class="gem-tag">Meditative Masterpiece</span>
+      <div class="gem-rating">★ 8.7 · Artland · 2005</div>
+      <div class="gem-why-block">
+        <h4>Why it's a gem</h4>
+        <p>No battles, no power systems — just quiet, hauntingly beautiful stories about humans and nature that read like visual poetry.</p>
+      </div>
+    </div>
+  </div>
+  <div class="gem-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="gem-img"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/bx97986-Yh1FtmvbXBpQ.jpg" alt="Made in Abyss" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="gem-body">
+      <div class="gem-title">Made in Abyss</div>
+      <div class="gem-jp">メイドインアビス</div>
+      <span class="gem-tag">Beautiful &amp; Devastating</span>
+      <div class="gem-rating">★ 8.7 · Kinema Citrus · 2017</div>
+      <div class="gem-why-block">
+        <h4>Why it's a gem</h4>
+        <p>The cute art style is a trap. Underneath is some of the most disturbing, gorgeously animated storytelling about obsession and sacrifice ever made.</p>
+      </div>
+    </div>
+  </div>
+  <div class="gem-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="gem-img"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/bx339-bjmuVeATGGJX.jpg" alt="Serial Experiments Lain" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="gem-body">
+      <div class="gem-title">Serial Experiments Lain</div>
+      <div class="gem-jp">シリアルエクスペリメンツレイン</div>
+      <span class="gem-tag">Internet as God</span>
+      <div class="gem-rating">★ 8.1 · Triangle Staff · 1998</div>
+      <div class="gem-why-block">
+        <h4>Why it's a gem</h4>
+        <p>Made in 1998. Predicted the internet age and digital identity collapse with terrifying accuracy. More relevant every single year.</p>
+      </div>
+    </div>
+  </div>
+  <div class="gem-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="gem-img"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/bx20653-VJF1mC8C5oWy.jpg" alt="Ping Pong the Animation" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="gem-body">
+      <div class="gem-title">Ping Pong the Animation</div>
+      <div class="gem-jp">ピンポン THE ANIMATION</div>
+      <span class="gem-tag">Sports + Philosophy</span>
+      <div class="gem-rating">★ 8.6 · Tatsunoko Production · 2014</div>
+      <div class="gem-why-block">
+        <h4>Why it's a gem</h4>
+        <p>The 'ugly' art style hides one of anime's most thoughtful character studies — about ambition, talent, and what you do when you're not the hero.</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- MATURE WARNING -->
+<div class="mature-warning">
+  <span>⚠</span>
+  <p>This section contains mature anime — intense violence, psychological horror, adult themes. These are for adult viewers only. No explicit sexual content is listed here.</p>
+</div>
+
+<!-- DARK / DISTURBING -->
+<section id="mature">
+  <div class="sec-head">
+    <span class="section-tag">— MATURE VIEWERS · 17+ —</span>
+    <h2>Dark &amp; <em>Disturbing</em> Masterpieces</h2>
+    <p>These will shake you. That's why they're worth watching.</p>
+  </div>
+  <div id="matureGrid">
+  <div class="mat-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="mat-img"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/33.jpg" alt="Berserk (1997)" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="mat-body">
+      <div class="mat-title">Berserk (1997)</div>
+      <span class="mat-age">18+</span>
+      <div class="mat-warn">⚠ Extreme Violence · Trauma · Dark Themes</div>
+      <div class="mat-why-block">
+        <h4>Why it's a gem</h4>
+        <p>The Golden Age arc is one of the greatest tragedies ever animated. Guts is trauma given a body and a sword — and the Eclipse will never leave you.</p>
+      </div>
+      <div class="mat-rating">★ 8.9 / 10</div>
+    </div>
+  </div>
+  <div class="mat-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="mat-img"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/19.jpg" alt="Monster" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="mat-body">
+      <div class="mat-title">Monster</div>
+      <span class="mat-age">17+</span>
+      <div class="mat-warn">⚠ Serial Killer · Psychological · Moral Ambiguity</div>
+      <div class="mat-why-block">
+        <h4>Why it's a gem</h4>
+        <p>74 episodes of slow-burn psychological dread. Johan Liebert is arguably the greatest anime villain ever written — and you'll feel every chapter.</p>
+      </div>
+      <div class="mat-rating">★ 9 / 10</div>
+    </div>
+  </div>
+  <div class="mat-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="mat-img"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/387.jpg" alt="Haibane Renmei" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="mat-body">
+      <div class="mat-title">Haibane Renmei</div>
+      <span class="mat-age">16+</span>
+      <div class="mat-warn">⚠ Depression · Existential · Grief</div>
+      <div class="mat-why-block">
+        <h4>Why it's a gem</h4>
+        <p>Quietly one of the most devastating anime about depression, self-worth, and forgiveness ever made — and almost no one has seen it.</p>
+      </div>
+      <div class="mat-rating">★ 8.2 / 10</div>
+    </div>
+  </div>
+  <div class="mat-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="mat-img"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/bx323-A0BBoqhq5UYg.jpg" alt="Paranoia Agent" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="mat-body">
+      <div class="mat-title">Paranoia Agent</div>
+      <span class="mat-age">17+</span>
+      <div class="mat-warn">⚠ Psychological Horror · Social Commentary</div>
+      <div class="mat-why-block">
+        <h4>Why it's a gem</h4>
+        <p>Satoshi Kon's only TV series — a brutal dissection of mass hysteria and escapism that feels eerily prophetic about modern internet culture.</p>
+      </div>
+      <div class="mat-rating">★ 8 / 10</div>
+    </div>
+  </div>
+  <div class="mat-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="mat-img"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/bx437-yEWtxquGcmIE.jpg" alt="Perfect Blue" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="mat-body">
+      <div class="mat-title">Perfect Blue</div>
+      <span class="mat-age">18+</span>
+      <div class="mat-warn">⚠ Psychological Horror · Dissociation · Stalking</div>
+      <div class="mat-why-block">
+        <h4>Why it's a gem</h4>
+        <p>Aronofsky literally bought rights to recreate one scene in Requiem for a Dream. A 1997 film about parasocial obsession that gets more relevant yearly.</p>
+      </div>
+      <div class="mat-rating">★ 8.6 / 10</div>
+    </div>
+  </div>
+  <div class="mat-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="mat-img"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/2890.jpg" alt="Shigurui: Death Frenzy" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="mat-body">
+      <div class="mat-title">Shigurui: Death Frenzy</div>
+      <span class="mat-age">18+</span>
+      <div class="mat-warn">⚠ Extreme Violence · Samurai · Body Horror</div>
+      <div class="mat-why-block">
+        <h4>Why it's a gem</h4>
+        <p>Disturbingly beautiful feudal Japan brutality. A duel told entirely through backstory — every frame painted with feudal cruelty and obsession.</p>
+      </div>
+      <div class="mat-rating">★ 7.8 / 10</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- CHARACTERS -->
+<section id="characters">
+  <div class="sec-head">
+    <span class="section-tag">— ICONIC FACES —</span>
+    <h2>Characters That <em>Defined</em> Me</h2>
+    <p>The ones you don't forget. The ones who feel real.</p>
+  </div>
+  <div id="charCircles">
+  <div class="char-wrap" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="char-circle"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/b62-WJ4xfRb1jhCM.png" alt="Roronoa Zoro" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="char-name">Roronoa Zoro</div>
+    <div class="char-anime">One Piece</div>
+    <div class="char-trait">Ambition</div>
+  </div>
+  <div class="char-wrap" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="char-circle"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/b71-VutHVcSCevYL.png" alt="L Lawliet" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="char-name">L Lawliet</div>
+    <div class="char-anime">Death Note</div>
+    <div class="char-trait">Genius</div>
+  </div>
+  <div class="char-wrap" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="char-circle"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/b45627-cZVQDwChXmrf.png" alt="Levi Ackerman" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="char-name">Levi Ackerman</div>
+    <div class="char-anime">Attack on Titan</div>
+    <div class="char-trait">Discipline</div>
+  </div>
+  <div class="char-wrap" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="char-circle"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/b11-Y4i9z4Hs5wQk.png" alt="Edward Elric" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="char-name">Edward Elric</div>
+    <div class="char-anime">FMA: Brotherhood</div>
+    <div class="char-trait">Resilience</div>
+  </div>
+  <div class="char-wrap" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="char-circle"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/b27-mlTQQUnlF94w.png" alt="Killua Zoldyck" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="char-name">Killua Zoldyck</div>
+    <div class="char-anime">Hunter x Hunter</div>
+    <div class="char-trait">Loyalty</div>
+  </div>
+  <div class="char-wrap" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="char-circle"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/b14-KvKDMKjBCcN9.png" alt="Itachi Uchiha" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="char-name">Itachi Uchiha</div>
+    <div class="char-anime">Naruto</div>
+    <div class="char-trait">Sacrifice</div>
+  </div>
+  <div class="char-wrap" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="char-circle"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/b40-WfeiXl9PdAUW.png" alt="Guts" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="char-name">Guts</div>
+    <div class="char-anime">Berserk</div>
+    <div class="char-trait">Survival</div>
+  </div>
+  <div class="char-wrap" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="char-circle"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/b35252-Au0iJpHhDr1d.png" alt="Okabe Rintarou" loading="lazy" onerror="this.style.display=&#39;none&#39;" style="display: none;"></div>
+    <div class="char-name">Okabe Rintarou</div>
+    <div class="char-anime">Steins;Gate</div>
+    <div class="char-trait">Time</div>
+  </div></div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="sec-head">
+    <span class="section-tag">— WHAT PEOPLE SAY —</span>
+    <h2>Real <em>Reactions</em> From Real People</h2>
+    <p>Not reviews. Not critique. Just honest feelings from anime fans across India.</p>
+  </div>
+  <div id="quotesGrid">
+  <div class="quote-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="quote-head">
+      <div class="q-avatar"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/avatar(1).svg" alt="Riya M."></div>
+      <div><div class="q-name">Riya M.</div><div class="q-college">IIT Bombay</div></div>
+    </div>
+    <div class="quote-text">"Attack on Titan's ending hit me like the Rumbling itself. Still processing."</div>
+    <div class="q-anime">— Attack on Titan</div>
+  </div>
+  <div class="quote-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="quote-head">
+      <div class="q-avatar"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/avatar(2).svg" alt="Arjun K."></div>
+      <div><div class="q-name">Arjun K.</div><div class="q-college">NIT Trichy</div></div>
+    </div>
+    <div class="quote-text">"Death Note episode 25 is where I realized anime is a legitimate art form."</div>
+    <div class="q-anime">— Death Note</div>
+  </div>
+  <div class="quote-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="quote-head">
+      <div class="q-avatar"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/avatar(3).svg" alt="Priya S."></div>
+      <div><div class="q-name">Priya S.</div><div class="q-college">IISc Bangalore</div></div>
+    </div>
+    <div class="quote-text">"Made in Abyss looked cute. I was NOT prepared. Please have someone with you."</div>
+    <div class="q-anime">— Made in Abyss</div>
+  </div>
+  <div class="quote-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="quote-head">
+      <div class="q-avatar"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/avatar(4).svg" alt="Dev R."></div>
+      <div><div class="q-name">Dev R.</div><div class="q-college">BITS Pilani</div></div>
+    </div>
+    <div class="quote-text">"Vinland Saga Season 2 has zero fights and is somehow the best season of any anime I've seen."</div>
+    <div class="q-anime">— Vinland Saga</div>
+  </div>
+  <div class="quote-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="quote-head">
+      <div class="q-avatar"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/avatar(5).svg" alt="Meena L."></div>
+      <div><div class="q-name">Meena L.</div><div class="q-college">IIT Madras</div></div>
+    </div>
+    <div class="quote-text">"Mushishi is what I put on when I need to remember the world is still beautiful."</div>
+    <div class="q-anime">— Mushishi</div>
+  </div>
+  <div class="quote-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.55s, transform 0.55s;">
+    <div class="quote-head">
+      <div class="q-avatar"><img src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/avatar(6).svg" alt="Karthik B."></div>
+      <div><div class="q-name">Karthik B.</div><div class="q-college">IISc Bangalore</div></div>
+    </div>
+    <div class="quote-text">"Serial Experiments Lain in 2024 is terrifying. We literally became the Wired."</div>
+    <div class="q-anime">— Serial Experiments Lain</div>
+  </div></div>
+
+  <div class="rate-box">
+    <h3>Rate an Anime</h3>
+    <p>Your rating gets added to the community average shown on every card.</p>
+    <select id="rateSelect"><option value="">— Pick an anime —</option><option value="1">ONE PIECE</option><option value="2">ATTACK ON TITAN</option><option value="3">NARUTO</option><option value="4">HUNTER X HUNTER</option><option value="5">RE:ZERO</option><option value="6">DEMON SLAYER</option><option value="7">BLACK CLOVER</option><option value="8">MONSTER</option><option value="9">VINLAND SAGA</option><option value="10">CHAINSAW MAN</option></select>
+    <div class="big-stars" id="bigStars"><span class="big-s on" data-val="1">★</span><span class="big-s on" data-val="2">★</span><span class="big-s on" data-val="3">★</span><span class="big-s on" data-val="4">★</span><span class="big-s on" data-val="5">★</span></div>
+    <div id="rateMsg" style="color: var(--green);">★ Rated 5/5 for ATTACK ON TITAN! Thank you.</div>
+  </div>
+</section>
+
+<!-- CURATOR -->
+<section id="curator">
+  <div class="curator-inner">
+    <div class="curator-img-wrap">
+      <img id="curatorAvatar" alt="curator" src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/avatar.svg">
+      <div class="curator-ring"></div>
+      <div class="curator-badge">IISc</div>
+    </div>
+    <div class="curator-text">
+      <span class="section-tag">— THE CURATOR —</span>
+      <h2 id="curatorName">Naga Siva Sankar</h2>
+      <div class="curator-sub" id="curatorCollege">Mathematics and Computing · IISc Bangalore</div>
+      <p class="curator-bio" id="curatorBio">Sleeping all the day, Binge watch anime all night. Been watching anime
+        since I was 12. I don't just watch.I analyze, I feel, I obsess. Every recommendation here has hit me somewhere
+        real.</p>
+      <div class="curator-watching">
+        <span class="watch-label">Currently watching:</span>
+        <span class="watch-val" id="curatorWatching">Re:Zero -Season 4</span>
+      </div>
+      <div class="curator-stats" id="curatorStats">
+        <div class="c-stat"><span class="c-stat-n">43</span>
+          <div class="c-stat-l">Anime Watched</div>
+        </div>
+        <div class="c-stat"><span class="c-stat-n">4000+</span>
+          <div class="c-stat-l">Episodes</div>
+        </div>
+        <div class="c-stat"><span class="c-stat-n">7</span>
+          <div class="c-stat-l">Years Watching</div>
+        </div>
+        <div class="c-stat"><span class="c-stat-n">12</span>
+          <div class="c-stat-l">Dropped</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ANIM<em>EX</em></div>
+  <p>Curated by <strong>Naga Siva Sankar</strong> · IISc Bangalore</p>
+  <p class="footer-small">Made with obsession · 7 years of anime · Every recommendation watched personally</p>
+</footer>
+
+<script src="data.js"></script></script><div id="booster_root"><template shadowrootmode="open"><div><!----><style>.app-root[data-v-1850b6c5]{position:fixed;bottom:20px;right:20px;z-index:1000000;padding:16px 22px;border-radius:14px;background:rgba(33,42,88,.5);backdrop-filter:blur(4px);transition:opacity .2s ease;opacity:.1;color:#fff;font-family:sans-serif;font-size:14px}.app-root[data-v-1850b6c5]:hover,.app-root.highlight[data-v-1850b6c5]{opacity:1;transition-delay:0s}
+</style></div></template></div>
+<script src="script.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f221d803fac0c66',t:'MTc3NzE3MDA5OQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; visibility: hidden;" src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/saved_resource.html"></iframe><script defer="" src="./ANIMEX — Curated by Naga Siva Sankar · IISc_files/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;7f7b0fd8732c4326aae4b9d58d5c514a&quot;,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+
+<audio class="audio-output" style="display: none;"></audio><div id="volume-booster-visusalizer">
+                    <div class="sound">
+                        <div class="sound-icon"></div>
+                        <div class="sound-wave sound-wave_one"></div>
+                        <div class="sound-wave sound-wave_two"></div>
+                        <div class="sound-wave sound-wave_three"></div>
+                    </div>
+                    <div class="segments-box">
+                        <div data-range="1-20" class="segment"><span></span></div>
+                        <div data-range="21-40" class="segment"><span></span></div>
+                        <div data-range="41-60" class="segment"><span></span></div>
+                        <div data-range="61-80" class="segment"><span></span></div>
+                        <div data-range="81-100" class="segment"><span></span></div>
+                    </div>
+                </div></body></html>
